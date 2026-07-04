@@ -1,0 +1,9 @@
+IMPORTANT:
+The original uploaded Phase 1 EERD source file was not available inside the final submission bundle generation workspace.
+
+Before submission, attach your own original Phase 1 EERD separately in one of these forms:
+- drawio source file
+- PNG export
+- PDF export
+
+The evaluator may compare your Oracle schema against the original EERD, so do not forget this item.

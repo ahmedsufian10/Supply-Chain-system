@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  oracle:
+    image: wnameless/oracle-xe-11g-r2
+    container_name: oracle-xe
+    ports:
+      - "49161:1521"
+    environment:
+      ORACLE_ALLOW_REMOTE: "true"
+    volumes:
+      - oracle-data:/u01/app/oracle/oradata
+
+  backend:
+    build: ./application/backend
+    container_name: supply-chain-backend
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: development
+      PORT: 5000
+      DB_USER: system
+      DB_PASSWORD: oracle
+      DB_CONNECT_STRING: oracle:1521/XE
+      USE_THICK_MODE: "true"
+      ORACLE_CLIENT_LIB_DIR: /opt/oracle/instantclient
+    depends_on:
+      - oracle
+    networks:
+      - supply-chain-network
+
+  frontend:
+    image: node:20-alpine
+    container_name: supply-chain-frontend
+    working_dir: /app
+    volumes:
+      - ./application/frontend:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    command: npm run dev
+    environment:
+      VITE_API_URL: http://localhost:5000
+    networks:
+      - supply-chain-network
+
+volumes:
+  oracle-data:
+
+networks:
+  supply-chain-network:
+    driver: bridge

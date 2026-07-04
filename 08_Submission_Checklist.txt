@@ -1,0 +1,17 @@
+SUPPLY CHAIN MANAGEMENT SYSTEM - ORACLE 11g XE SUBMISSION CHECKLIST
+
+[ ] Oracle schema script runs without errors
+[ ] Sample data inserted successfully
+[ ] Views and indexes verified
+[ ] PL/SQL module runs successfully
+[ ] React frontend opens in browser
+[ ] Backend connects to Oracle 11g XE
+[ ] CREATE works from UI
+[ ] READ/search works from UI
+[ ] UPDATE works from UI
+[ ] DELETE works from UI
+[ ] Foreign key dropdowns show valid data
+[ ] Title page details filled in
+[ ] Placeholder screenshots replaced with real screenshots
+[ ] Original Phase 1 EERD attached separately
+[ ] Full bundle zipped and ready for submission
